@@ -474,7 +474,7 @@
       (comp.broadcasts || []).forEach(function (b) { (b.names || []).forEach(function (n) { if (nets.indexOf(n) < 0) nets.push(n); }); });
       var sit = comp.situation || {};
       var links = ev.links || [], link = links.filter(function (l) { return (l.rel || []).indexOf("summary") >= 0; })[0] || links[0];
-      out.push({ id: ev.id, league: LEAGUE_NAMES[league] || league,
+      out.push({ id: ev.id, league: LEAGUE_NAMES[league] || ((j.leagues || [])[0] || {}).abbreviation || league,
         leagueKey: league, link: (link && link.href) || "", date: ev.date, state: st.state || "pre", detail: st.shortDetail || "",
         home: teams.home || {}, away: teams.away || {}, broadcasts: nets, situation: sit.downDistanceText || "", favorite: isFav });
     });
